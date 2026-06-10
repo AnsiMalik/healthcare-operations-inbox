@@ -1,0 +1,38 @@
+<div style="padding: 30px; font-family: Arial;">
+
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Dashboard</h1>
+
+    <div style="display: flex; gap: 10px;">
+      <%= link_to "➕ New Appointment", new_appointment_request_path,
+        style: "padding:10px 15px; background:#2563eb; color:white; border-radius:6px; text-decoration:none;" %>
+
+      <%= link_to "📥 Inbox", inbox_path,
+        style: "padding:10px 15px; background:#16a34a; color:white; border-radius:6px; text-decoration:none;" %>
+    </div>
+  </div>
+
+  <p>Welcome to Healthcare Operations Inbox</p>
+
+  <hr>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+
+    <div style="padding: 20px; background: #f3f4f6; border-radius: 10px;">
+      <h3>Appointments</h3>
+      <p>0 pending</p>
+    </div>
+
+    <div style="padding: 20px; background: #f3f4f6; border-radius: 10px;">
+      <h3>Staff Requests</h3>
+      <p>0 pending</p>
+    </div>
+
+    <div style="padding: 20px; background: #f3f4f6; border-radius: 10px;">
+      <h3>Billing</h3>
+      <p>0 pending</p>
+    </div>
+
+  </div>
+
+</div>

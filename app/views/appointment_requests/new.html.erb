@@ -1,0 +1,19 @@
+<h1>New Appointment Request</h1>
+
+<%= form_with model: @appointment_request do |f| %>
+
+  <div>
+    <%= f.label :patient_name %><br>
+    <%= f.text_field :patient_name %>
+  </div>
+
+  <div>
+    <%= f.label :phone %><br>
+    <%= f.text_field :phone %>
+  </div>
+
+  <br>
+
+  <%= f.submit "Create Request" %>
+
+<% end %>

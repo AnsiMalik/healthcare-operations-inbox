@@ -1,0 +1,37 @@
+<h1>Healthcare Operations Inbox</h1>
+
+<p>Incoming Appointment Requests</p>
+
+<hr>
+
+<% @appointment_requests.each do |req| %>
+  <div style="border:1px solid #ddd; padding:12px; margin-bottom:10px;">
+
+    <p><strong>Patient:</strong> <%= req.patient_name %></p>
+    <p><strong>Phone:</strong> <%= req.phone %></p>
+    <p><strong>Status:</strong> <%= req.status %></p>
+
+    <div style="margin-top:10px; display:flex; gap:10px;">
+
+      <% if req.status == "pending" %>
+        <%= button_to "Send to Review",
+            move_to_review_appointment_request_path(req),
+            method: :patch %>
+      <% end %>
+
+      <% if req.status == "in_review" %>
+        <%= button_to "Assign",
+            assign_appointment_request_path(req),
+            method: :patch %>
+      <% end %>
+
+      <% if req.status == "assigned" %>
+        <%= button_to "Complete",
+            complete_appointment_request_path(req),
+            method: :patch %>
+      <% end %>
+
+    </div>
+
+  </div>
+<% end %>
